@@ -6,6 +6,7 @@ return {
 			char = "▏",
 		},
 		scope = {
+			enabled = true,
 			show_start = false,
 			show_end = false,
 			show_exact_scope = false,
@@ -17,8 +18,9 @@ return {
 				"dashboard",
 				"packer",
 				"neogitstatus",
-				"NvimTree",
+				"neo-tree",
 				"Trouble",
+				"alpha",
 			},
 		},
 	},
