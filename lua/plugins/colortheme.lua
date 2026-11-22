@@ -1,24 +1,24 @@
 return {
-  'catppuccin/nvim',
-  name = 'catppuccin',
+  'folke/tokyonight.nvim',
   lazy = false,
   priority = 1000,
   config = function()
-    local transparent_background = true
+    local transparent_background = false
 
     local setup_theme = function()
-      require('catppuccin').setup {
-        flavour = 'mocha',
-        transparent_background = transparent_background,
-        integrations = {
-          gitsigns = true,
-          neotree = true,
-          telescope = {
-            enabled = true,
-          },
+      require('tokyonight').setup {
+        style = 'night',
+        transparent = transparent_background,
+        terminal_colors = true,
+        styles = {
+          comments = { italic = true },
+          keywords = { italic = true },
+          functions = {},
+          variables = {},
+          floats = 'dark',
         },
       }
-      vim.cmd.colorscheme 'catppuccin'
+      vim.cmd.colorscheme 'tokyonight-night'
     end
 
     setup_theme()

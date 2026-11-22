@@ -40,7 +40,7 @@ return {
     require('lualine').setup {
       options = {
         icons_enabled = true,
-        theme = 'catppuccin-mocha',
+        theme = 'tokyonight-night',
         section_separators = { left = '', right = '' },
         component_separators = { left = '│', right = '│' },
         disabled_filetypes = { 'alpha', 'neo-tree' },

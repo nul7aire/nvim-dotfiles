@@ -50,17 +50,6 @@ return {
         maximum_padding = 5,
         sort_by = 'insert_at_end',
       },
-      highlights = require('catppuccin.special.bufferline').get_theme {
-        styles = { 'bold' },
-        custom = {
-          mocha = {
-            buffer_selected = {
-              underline = true,
-              sp = '#cba6f7',
-            },
-          },
-        },
-      },
     }
   end,
 }
