@@ -1,6 +1,19 @@
 vim.o.hlsearch = false -- Set highlight on search
 vim.wo.number = true -- Make line numbers default
 vim.o.mouse = 'a' -- Enable mouse mode
+if (vim.uv or vim.loop).os_uname().sysname == 'Linux' and vim.g.clipboard == nil then
+  local has_clipboard_tool = false
+  for _, tool in ipairs { 'wl-copy', 'xclip', 'xsel' } do
+    if vim.fn.executable(tool) == 1 then
+      has_clipboard_tool = true
+      break
+    end
+  end
+
+  if not has_clipboard_tool then
+    vim.g.clipboard = 'osc52'
+  end
+end
 vim.o.clipboard = 'unnamedplus' -- Sync clipboard between OS and Neovim.
 vim.o.breakindent = true -- Enable break indent
 vim.o.undofile = true -- Save undo history

@@ -26,6 +26,8 @@ For a complete list of shortcuts and practical workflows, see the **[keybindings
 - A shell available in `PATH`.
 - `ripgrep` for Telescope project text search.
 - `make` for building Telescope's optional native fuzzy finder.
+- `unzip` for extracting Mason-managed packages.
+- On Linux, `wl-clipboard` for Wayland clipboard integration, or `xclip`/`xsel` for X11. If none are installed, the config falls back to Neovim's built-in OSC 52 provider; the terminal must support OSC 52 for clipboard access.
 - A [Nerd Font](https://www.nerdfonts.com/) is recommended for the configured icons. Without one, some symbols may render as empty boxes.
 
 Language servers, formatters, and linters are installed through Mason and mason-null-ls where configured. Some tools may have additional system requirements.
