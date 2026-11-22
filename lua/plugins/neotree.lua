@@ -7,6 +7,7 @@ return {
     'nvim-tree/nvim-web-devicons',
     'MunifTanjim/nui.nvim',
   },
+  close_if_last_window = true,
   keys = {
     { '<leader>w', ':Neotree toggle float<CR>', silent = true, desc = 'Float File Explorer' },
     { '<leader>e', ':Neotree toggle position=left<CR>', silent = true, desc = 'Left File Explorer' },
@@ -42,9 +43,9 @@ return {
           last_indent_marker = '└',
           highlight = 'NeoTreeIndentMarker',
           -- expander config, needed for nesting files
-          with_expanders = nil, -- if nil and file nesting is enabled, will enable expanders
-          expander_collapsed = '',
-          expander_expanded = '',
+          with_expanders = true, -- if nil and file nesting is enabled, will enable expanders
+          expander_collapsed = vim.fn.nr2char(0xf105), -- angle-right,
+          expander_expanded = vim.fn.nr2char(0xf107),  -- angle-down
           expander_highlight = 'NeoTreeExpander',
         },
         icon = {
@@ -107,7 +108,7 @@ return {
       commands = {},
       window = {
         position = 'left',
-        width = 40,
+        width = 30,
         mapping_options = {
           noremap = true,
           nowait = true,
