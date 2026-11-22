@@ -96,3 +96,6 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
   desc = 'Set default indentation for common filetypes',
 })
+
+vim.o.laststatus = 3                          -- single global statusline
+vim.opt.fillchars = { eob = ' ', vert = '│' } -- hide the ~ on empty lines
