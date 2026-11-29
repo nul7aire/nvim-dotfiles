@@ -49,6 +49,13 @@ return {
       -- You can put your default mappings / updates / etc. in here
       --  All the info you're looking for is in `:help telescope.setup()`
       defaults = {
+        prompt_prefix = '  ',
+        selection_caret = '  ',
+        sorting_strategy = 'ascending',
+        layout_config = {
+          horizontal = { prompt_position = 'top', preview_width = 0.55 },
+        },
+        borderchars = { '─', '│', '─', '│', '╭', '╮', '╯', '╰' },
         mappings = {
           i = {
             ['<C-k>'] = require('telescope.actions').move_selection_previous, -- move to prev result

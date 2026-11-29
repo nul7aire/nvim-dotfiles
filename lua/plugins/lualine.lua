@@ -102,6 +102,16 @@ return {
       path = 0,
       symbols = { modified = icon(0xf111), readonly = icon(0xf023) },
     }
+    local breadcrumb = {
+      function()
+        if vim.bo.buftype ~= '' or vim.fn.expand '%' == '' then return '' end
+        local dir = vim.fn.fnamemodify(vim.fn.expand '%:p:h', ':.')
+        if dir == '.' then return '' end
+        return dir:gsub(package.config:sub(1, 1), ' › ') .. ' › '
+      end,
+      color = function() return { fg = fg_of('Comment', '#8797a3') } end,
+      cond = function() return vim.bo.buftype == '' and vim.fn.expand '%' ~= '' end,
+    }
 
     -- ── c: git ──────────────────────────────────────────────────────────
     local branch = { 'branch', icon = icon(0xe725) }
@@ -179,8 +189,8 @@ return {
           lualine_y = { lsp },
           lualine_z = { position },
         },
-        winbar = { lualine_c = { file_icon, filename } },
-        inactive_winbar = { lualine_c = { file_icon, filename } },
+        winbar = { lualine_c = { breadcrumb, file_icon, filename } },
+        inactive_winbar = { lualine_c = { breadcrumb, file_icon, filename } },
         extensions = { 'fugitive' },
       }
     end
