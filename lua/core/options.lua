@@ -26,7 +26,7 @@ vim.o.backup = false -- creates a backup file
 vim.o.writebackup = false -- if a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited
 vim.o.completeopt = "menuone,noselect" -- Set completeopt to have a better completion experience
 vim.opt.termguicolors = true -- set termguicolors to enable highlight groups
-vim.opt.guicursor = "a:hor50-Cursor"
+vim.opt.guicursor = "a:hor50-Cursor,n:block-Cursor"
 vim.api.nvim_set_hl(0, "Cursor", { fg = "#171e27", bg = "#a0d8cc" })
 vim.api.nvim_create_autocmd("ColorScheme", {
 	callback = function()
