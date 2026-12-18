@@ -67,8 +67,8 @@ vim.opt.runtimepath:remove("/usr/share/vim/vimfiles") -- separate vim plugins fr
 
 local indent_width_by_filetype = {
 	astro = 2,
-	c = 2,
-	cpp = 2,
+	c = 4,
+	cpp = 4,
 	css = 2,
 	graphql = 2,
 	handlebars = 2,
